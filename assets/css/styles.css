@@ -41,6 +41,21 @@
 
 /*========== Responsive typography ==========*/
 @media screen and (min-width: 1150px) {
+  .home.section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-block: 0;
+    position: relative;
+  }
+
+  .home__scroll {
+    position: absolute;
+    left: 50%;
+    bottom: 2rem;
+    transform: translateX(-50%);
+    z-index: 20;
+  }
   :root {
     --biggest-font-size: 4.5rem;
     --h1-font-size: 3rem;
@@ -463,24 +478,25 @@ body.dark-theme {
 }
 
 .home__social {
-  height: max-content;
   position: absolute;
   left: -3rem;
-  top: 0;
-  bottom: 0;
-  margin: auto 0;
+  top: 50%;
+  transform: translateY(-50%);
   display: grid;
   row-gap: 1rem;
 }
 
 .home__social-link {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
   background-color: var(--black-color-light);
   color: var(--white-color);
   font-size: 1.25rem;
-  padding: 6px;
-  display: grid;
-  place-items: center;
+  border-radius: 8px; /* optional: for rounded corners */
   transition: background-color 0.3s;
+  padding: 0; /* remove extra padding */
 }
 
 .home__social-link:hover {
@@ -1028,6 +1044,7 @@ body.dark-theme {
   display: grid;
   place-items: center;
   transition: background-color 0.3s;
+  border-radius: 8px;
 }
 
 .contact__social-link:hover {
@@ -1372,7 +1389,7 @@ body.dark-theme {
 
   .home__line {
     left: -15rem;
-    bottom: 2rem;
+    bottom: -0.5rem;
     width: 80px;
     rotate: 30deg;
   }
