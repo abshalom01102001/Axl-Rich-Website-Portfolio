@@ -618,7 +618,8 @@ body.dark-theme {
   top: -2.5rem;
   right: -3.5rem;
   border-bottom: 4px solid var(--first-color);
-  transform: background-color 0.4s;
+  transition: background-color 0.4s;
+  z-index: -1;
 }
 
 .about__perfil .geometric-box {
@@ -1356,7 +1357,7 @@ body.dark-theme {
 
   .home__line {
     left: -15rem;
-    bottom: 4rem;
+    bottom: 2rem;
     width: 80px;
     rotate: 30deg;
   }
@@ -1574,7 +1575,7 @@ body.dark-theme {
   .footer__container {
     padding-block: 4rem;
     grid-template-columns: repeat(2, max-content);
-    justify-content: space-between;
+    justify-content: center;
   }
 
   .footer__link {

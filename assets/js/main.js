@@ -70,10 +70,19 @@ contactForm.addEventListener("submit", sendEmail);
 const scrollUp = () => {
   const scrollUp = document.getElementById("scroll-up");
 
-  this.scrollY >= 350
+  window.scrollY >= 350
     ? scrollUp.classList.add("show-scroll")
     : scrollUp.classList.remove("show-scroll");
 };
+
+const scrollUpButton = document.getElementById("scroll-up");
+scrollUpButton.addEventListener("click", function (event) {
+  event.preventDefault(); // Prevent default link behavior
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth", // Enable smooth scrolling
+  });
+});
 
 window.addEventListener("scroll", scrollUp);
 
