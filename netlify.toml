@@ -1,0 +1,34 @@
+# Netlify configuration for the static portfolio.
+# The site is plain HTML/CSS/JS with no build step.
+
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+
+# Generated image derivatives never change in place, so they can be cached
+# aggressively. The original source images remain in assets/img/.
+[[headers]]
+  for = "/assets/img/optimized/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/assets/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+# A Content-Security-Policy is intentionally not set here yet. It needs a
+# deploy-preview test because the page depends on Google Fonts and EmailJS.

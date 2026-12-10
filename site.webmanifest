@@ -1,0 +1,24 @@
+{
+  "name": "Axl Rich — Web Developer & BSIT Cum Laude",
+  "short_name": "Axl Rich",
+  "description": "Portfolio of Axl Rich, a BS Information Technology graduate with Latin honors. Web development, Android applications, and IT systems.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f2efe8",
+  "theme_color": "#ff4b00",
+  "icons": [
+    {
+      "src": "assets/img/optimized/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/optimized/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
