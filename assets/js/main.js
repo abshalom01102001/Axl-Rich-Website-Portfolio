@@ -321,6 +321,92 @@
     });
   }
 
+  /* ----------------------------- Project previews -------------------------- */
+  const previewDialogs = Array.from(document.querySelectorAll(".preview-dialog"));
+  let previewTrigger = null;
+
+  function showPreviewSlide(dialog, index) {
+    const slides = Array.from(dialog.querySelectorAll("[data-preview-slide]"));
+    if (!slides.length) return;
+
+    const next = ((index % slides.length) + slides.length) % slides.length;
+    slides.forEach(function (slide, slideIndex) {
+      if (slideIndex === next) {
+        slide.removeAttribute("hidden");
+      } else {
+        slide.setAttribute("hidden", "");
+      }
+    });
+
+    const counter = dialog.querySelector("[data-preview-count]");
+    if (counter) counter.textContent = next + 1 + " / " + slides.length;
+    dialog.dataset.slide = String(next);
+  }
+
+  if (previewDialogs.length) {
+    document.querySelectorAll("[data-preview-open]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const dialog = document.getElementById("preview-" + button.dataset.previewOpen);
+        if (!dialog || typeof dialog.showModal !== "function") return;
+
+        previewTrigger = button;
+        showPreviewSlide(dialog, 0);
+        dialog.showModal();
+        body.classList.add("preview-open");
+
+        dialog.querySelectorAll("img").forEach(function (image) {
+          image.loading = "eager";
+        });
+
+        const close = dialog.querySelector("[data-preview-close]");
+        if (close) close.focus();
+      });
+    });
+
+    previewDialogs.forEach(function (dialog) {
+      const close = dialog.querySelector("[data-preview-close]");
+
+      if (close) {
+        close.addEventListener("click", function () {
+          dialog.close();
+        });
+      }
+
+      dialog.querySelectorAll("[data-preview-prev], [data-preview-next]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          const current = Number(dialog.dataset.slide || 0);
+          const direction = button.hasAttribute("data-preview-next") ? 1 : -1;
+          showPreviewSlide(dialog, current + direction);
+        });
+      });
+
+      dialog.addEventListener("click", function (event) {
+        if (event.target === dialog) dialog.close();
+      });
+
+      dialog.addEventListener("keydown", function (event) {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+
+        event.preventDefault();
+        const current = Number(dialog.dataset.slide || 0);
+        showPreviewSlide(dialog, current + (event.key === "ArrowRight" ? 1 : -1));
+      });
+
+      dialog.addEventListener("close", function () {
+        const trigger = previewTrigger;
+        body.classList.remove("preview-open");
+        showPreviewSlide(dialog, 0);
+        previewTrigger = null;
+
+        if (trigger instanceof HTMLElement) {
+          window.requestAnimationFrame(function () {
+            trigger.focus();
+          });
+        }
+      });
+    });
+  }
+
   /* ----------------------------- Copyright year ---------------------------- */
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
